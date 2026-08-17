@@ -1,0 +1,74 @@
+/* Fonts are self-hosted (no CDN) so the prototype runs with no network at all. */
+@import '@fontsource/baloo-2/500.css';
+@import '@fontsource/baloo-2/600.css';
+@import '@fontsource/baloo-2/700.css';
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-sky font-body text-base text-ink antialiased;
+    /* The map is the scroll surface. The page itself never scrolls. */
+    overscroll-behavior: none;
+  }
+
+  /* Visible focus, everywhere, always. 3px ink, 2px offset. Never outline: none. */
+  :focus-visible {
+    outline: 3px solid theme('colors.ink');
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Safari/iOS: stop the double-tap-to-zoom delay and the grey tap flash. */
+  button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  /* One primary action per state. Sun always carries ink text — never white. */
+  .btn-primary {
+    @apply inline-flex min-h-tap-lg items-center justify-center gap-3 rounded-full bg-sun px-8
+           py-4 font-body text-lead font-bold text-ink shadow-card transition-transform
+           active:translate-y-[2px] active:shadow-none;
+  }
+
+  .btn-quiet {
+    @apply inline-flex min-h-tap items-center justify-center gap-2 rounded-full border-2
+           border-ink bg-cloud px-6 py-3 font-body text-base font-bold text-ink
+           transition-transform active:translate-y-[2px];
+  }
+
+  .btn-plain {
+    @apply inline-flex min-h-tap items-center justify-center rounded-full px-5 py-3 font-body
+           text-base font-bold text-ink underline underline-offset-4;
+  }
+
+  .surface {
+    @apply rounded-3xl border-2 border-mist bg-cloud;
+  }
+}
+
+/* Reduced motion: transitions become instant. Framer Motion is handled in code
+   (useReducedMotion) so the bloom *sequence* survives without the movement. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
